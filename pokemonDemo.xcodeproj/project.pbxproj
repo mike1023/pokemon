@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E4F09CCC2FED2D29002D636B /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = E4F09CCB2FED2D29002D636B /* Apollo */; };
+		E4F09D1C2FEE79EF002D636B /* ApolloAPI in Frameworks */ = {isa = PBXBuildFile; productRef = E4F09D1B2FEE79EF002D636B /* ApolloAPI */; };
+		E4F09D1E2FEE79F2002D636B /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = E4F09D1D2FEE79F2002D636B /* Apollo */; };
+		E4F09D202FEE7C1B002D636B /* ApolloTestSupport in Frameworks */ = {isa = PBXBuildFile; productRef = E4F09D1F2FEE7C1B002D636B /* ApolloTestSupport */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		E4F09CC32FED1D46002D636B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -39,6 +46,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E4F09CCC2FED2D29002D636B /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +54,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E4F09D202FEE7C1B002D636B /* ApolloTestSupport in Frameworks */,
+				E4F09D1C2FEE79EF002D636B /* ApolloAPI in Frameworks */,
+				E4F09D1E2FEE79F2002D636B /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,6 +68,7 @@
 			children = (
 				E4B662C62FB328E300CDAACF /* pokemonDemo */,
 				E4F09CC02FED1D46002D636B /* pokemonDemoTests */,
+				E4F09D1A2FEE79EF002D636B /* Frameworks */,
 				E4B662C52FB328E300CDAACF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -68,6 +80,13 @@
 				E4F09CBF2FED1D46002D636B /* pokemonDemoTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E4F09D1A2FEE79EF002D636B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -90,6 +109,7 @@
 			);
 			name = pokemonDemo;
 			packageProductDependencies = (
+				E4F09CCB2FED2D29002D636B /* Apollo */,
 			);
 			productName = pokemonDemo;
 			productReference = E4B662C42FB328E300CDAACF /* pokemonDemo.app */;
@@ -113,6 +133,9 @@
 			);
 			name = pokemonDemoTests;
 			packageProductDependencies = (
+				E4F09D1B2FEE79EF002D636B /* ApolloAPI */,
+				E4F09D1D2FEE79F2002D636B /* Apollo */,
+				E4F09D1F2FEE7C1B002D636B /* ApolloTestSupport */,
 			);
 			productName = pokemonDemoTests;
 			productReference = E4F09CBF2FED1D46002D636B /* pokemonDemoTests.xctest */;
@@ -146,6 +169,9 @@
 			);
 			mainGroup = E4B662BB2FB328E300CDAACF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E4B662C52FB328E300CDAACF /* Products */;
 			projectDirPath = "";
@@ -460,6 +486,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E4F09CCB2FED2D29002D636B /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+		E4F09D1B2FEE79EF002D636B /* ApolloAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = ApolloAPI;
+		};
+		E4F09D1D2FEE79F2002D636B /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+		E4F09D1F2FEE7C1B002D636B /* ApolloTestSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E4F09CCA2FED2D29002D636B /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = ApolloTestSupport;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E4B662BC2FB328E300CDAACF /* Project object */;
 }

@@ -12,7 +12,7 @@ struct PokemonDetailView: View {
     
     @StateObject private var viewModel: PokemonDetailViewModel
     
-    init(pokemon: Pokemon) {
+    init(pokemon: PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy.Pokemon_v2_pokemon) {
         _viewModel = StateObject(wrappedValue: PokemonDetailViewModel(pokemon: pokemon))
     }
     var body: some View {
@@ -22,8 +22,8 @@ struct PokemonDetailView: View {
                     .font(.title)
                 Text("Abilities:")
                     .font(.headline)
-                ForEach(viewModel.pokemon.pokemon_v2_pokemonabilities, id: \.pokemon_v2_ability.name) { ability in
-                    Text("\(ability.pokemon_v2_ability.name)")
+                ForEach(viewModel.pokemon.pokemon_v2_pokemonabilities, id: \.pokemon_v2_ability?.name) { ability in
+                    Text("\(ability.pokemon_v2_ability?.name ?? "")")
                         .foregroundStyle(.orange)
                 }
                 
@@ -46,9 +46,4 @@ struct PokemonDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
     }
-}
-
-#Preview {
-    let pokemon = Pokemon(id: 1, name: "ss", pokemon_v2_pokemonabilities: [PokemonAbilityEntry(pokemon_v2_ability: PokemonAbility(name: "ss"))])
-    PokemonDetailView(pokemon: pokemon)
 }

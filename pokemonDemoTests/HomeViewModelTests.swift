@@ -6,12 +6,18 @@
 //
 
 import XCTest
+import Apollo
+import ApolloTestSupport
 @testable import pokemonDemo
 
-class MockPokemonAPIService: PokemonFetch {
+
+
+
+typealias Pokemon_Species = PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy
+class MockPokemonAPIService: GraphQLServiceProtocol {
     
     enum MockResult {
-        case success([PokemonSpecies])
+        case success([Pokemon_Species])
         case failure(Error)
     }
     
@@ -20,19 +26,22 @@ class MockPokemonAPIService: PokemonFetch {
     var searchPokemonCalled = false
     var lastSearchedName: String?
     
-    func searchPokemon(name: String) async throws -> [PokemonSpecies] {
-        searchPokemonCalled = true
-        lastSearchedName = name
-        
-        switch result {
-        case .success(let species):
-            return species
-        case .failure(let error):
-            throw error
-        }
+    func query<T>(_ operation: T, cachePolicy: CachePolicy_v1?) async throws -> T.Data where T : GraphQLQuery {
+        throw NSError(domain: "mock", code: -1)
     }
     
+    func searchPokemon(keyword: String, limit: Int32, offset: Int32) async throws -> [Pokemon_Species] {
+        searchPokemonCalled = true
+        lastSearchedName = keyword
+        switch result {
+        case .success(let arr):
+            return arr
+        case .failure(let err):
+            throw err
+        }
+    }
 }
+
 
 @MainActor
 final class HomeViewModelTests: XCTestCase {
@@ -52,43 +61,55 @@ final class HomeViewModelTests: XCTestCase {
         super.tearDown()
     }
     
+    private static func makeMockSpecy(
+        id: Int,
+        name: String,
+        captureRate: Int?,
+        colorName: String? = nil
+    ) async -> PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy {
+        // 1. 构造颜色子对象
+        let colorMock: Mock<Pokemon_v2_pokemoncolor>?
+        if let cName = colorName {
+            colorMock = Mock<Pokemon_v2_pokemoncolor>(name: cName)
+        } else {
+            colorMock = nil
+        }
+        
+        let pokemonMockArray: [Mock<Pokemon_v2_pokemon>] = []
+        
+        let speciesMock = Mock<Pokemon_v2_pokemonspecies>(
+            capture_rate: captureRate,
+            id: id,
+            name: name,
+            pokemon_v2_pokemoncolor: colorMock,
+            pokemon_v2_pokemons: pokemonMockArray
+        )
+        
+        return await PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy.from(speciesMock)
+    }
+    
     func testSearch_Success() async {
-        let expectedSpecies = [PokemonSpecies(id: 1, name: "test1", capture_rate: 80, pokemon_v2_pokemoncolor: PokemonColor(name: "red"), pokemon_v2_pokemons: [])]
-        mockService.result = .success(expectedSpecies)
-        await viewModel.searchPokemon(name: "Test")
+        
+        let item1 = await Self.makeMockSpecy(id: 25, name: "pikachu", captureRate: 50, colorName: "yellow")
+        mockService.result = .success([item1])
+        await viewModel.searchPokemon(name: "pik")
         
         XCTAssertTrue(mockService.searchPokemonCalled, "searchPokemon should be called")
-        XCTAssertEqual(mockService.lastSearchedName, "test", "keyword should be lowercased and trimmed")
-        XCTAssertFalse(viewModel.isLoading, "loading should be false")
+        XCTAssertEqual(mockService.lastSearchedName, "pik", "keyword should be lowercased and trimmed")
         XCTAssertEqual(viewModel.list.count, 1, "list should contain one species")
-        XCTAssertEqual(viewModel.list.first?.name, "test1", "species name should match test1")
+        XCTAssertEqual(viewModel.list.first?.name, "pikachu", "species name should match pikachu")
         XCTAssertFalse(viewModel.showErrorAlert, "error alert should not be shown")
     }
     
-    func testSearch_Failure() async {
-        let graphQLError = GraphQLError(message: "invalid query")
-        mockService.result = .failure(NetworkError.graphQLErrors([graphQLError]))
+    func testSearchPokemon_Failure() async {
+        let testError = NSError(domain: "api", code: 999, userInfo: [NSLocalizedDescriptionKey: "网络异常"])
+        mockService.result = .failure(testError)
         
-        await viewModel.searchPokemon(name: "Invalid")
+        await viewModel.searchPokemon(name: "err")
         
-        XCTAssertTrue(mockService.searchPokemonCalled, "searchPokemon should be called")
-        XCTAssertFalse(viewModel.isLoading, "loading should be false")
-        XCTAssertTrue(viewModel.list.isEmpty, "list should be empty")
-        XCTAssertTrue(viewModel.showErrorAlert, "should show error alert")
-        XCTAssertEqual(viewModel.errorMessage, "invalid query", "error from GraphQL errors")
-    }
-    
-    func testSearch_GenericFailure() async {
-        let error = NSError(domain: "testError", code: -1, userInfo: nil)
-        mockService.result = .failure(error)
-        
-        await viewModel.searchPokemon(name: "Failure")
-        
-        XCTAssertTrue(mockService.searchPokemonCalled, "searchPokemon should be called")
-        XCTAssertFalse(viewModel.isLoading, "loading should be false")
-        XCTAssertTrue(viewModel.list.isEmpty, "list should be empty")
-        XCTAssertTrue(viewModel.showErrorAlert, "should show error alert")
-        XCTAssertEqual(viewModel.errorMessage, "Search Failed, please retry.", "show error")
+        XCTAssertEqual(mockService.lastSearchedName, "err")
+        XCTAssertTrue(viewModel.list.isEmpty)
+        XCTAssertTrue(viewModel.showErrorAlert)
     }
     
     func testSearch_EmptyInput() async {

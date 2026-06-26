@@ -1,0 +1,45 @@
+{
+    "schemaNamespace" : "PokemonAPI",
+    "input" : {
+        "operationSearchPaths" : [
+            "**/*.graphql"
+        ],
+        "schemaSearchPaths" : [
+            "**/*.graphqls"
+        ]
+    },
+    "output" : {
+        "testMocks" : {
+            "absolute": {
+                "path": "./Generated/TestMocks/Mocks.swift"
+            }
+        },
+        "schemaTypes" : {
+            "path" : "./PokemonAPI",
+            "moduleType" : {
+                "embeddedInTarget" : {
+                    "name" : "pokemonDemo"
+                }
+            }
+        },
+        "operations" : {
+            "inSchemaModule" : {
+            }
+        }
+    },
+    "schemaDownload": {
+        "downloadMethod": {
+            "introspection": {
+                "endpointURL": "https://beta.pokeapi.co/graphql/v1beta",
+                "httpMethod": {
+                    "POST": {}
+                },
+                "includeDeprecatedInputValues": false,
+                "outputFormat": "SDL"
+            }
+        },
+        "downloadTimeout": 60,
+        "headers": [],
+        "outputPath": "./GraphQL/schema.graphqls"
+    }
+}

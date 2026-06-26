@@ -10,9 +10,9 @@ import Combine
 
 @MainActor
 class PokemonDetailViewModel: ObservableObject {
-    @Published var pokemon: Pokemon
+    @Published var pokemon: PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy.Pokemon_v2_pokemon
     
-    init(pokemon: Pokemon) {
+    init(pokemon: PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy.Pokemon_v2_pokemon) {
         self.pokemon = pokemon
     }
     

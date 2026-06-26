@@ -10,13 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @State var input: String = ""
     @StateObject private var viewModel = HomeViewModel()
-//    @State private var list: [PokemonSpecies] = []
-//    @State private var isLoading = false
     @StateObject private var router = AppRouter()
-//    @State private var searchKeyword: String = ""
-    
-//    @State private var showErrorAlert = false
-//    @State private var errorMessage = ""
     @FocusState private var isFocused: Bool
     
     var body: some View {
@@ -61,10 +55,10 @@ struct HomeView: View {
             .padding()
             .navigationDestination(for: String.self) { value in
                 if value == Route.searchResult {
-                    SearchResultView(list: viewModel.list, name: viewModel.searchKeyword)
+                    SearchResultView(viewModel: viewModel)
                 }
             }
-            .navigationDestination(for: Pokemon.self) { pokemon in
+            .navigationDestination(for: PokemonAPI.PokemonSpeciesQuery.Data.Pokemon_v2_pokemonspecy.Pokemon_v2_pokemon.self) { pokemon in
                 PokemonDetailView(pokemon: pokemon)
             }
         })
